@@ -92,6 +92,13 @@ the GPIO table below). GPIO assignment is in
 
 ## GPIOs
 
+Relay outputs are active-low. GPIO initialization drives them high (off); subsequent
+writes use logical on/off values with devicetree handling the inversion.
+Before firmware configures the GPIOs, the pins are high-impedance. Keeping relays
+off throughout power-up and reset requires appropriate external pull-ups or a
+hardware enable gate; firmware alone cannot guarantee this. Do not expose nRF52840
+GPIOs to 5 V.
+
 | Name    | Direction | Pin   | LED (mirror)  |
 |---------|-----------|-------|---------------|
 | Motor 1 | output    | P1.01 | LED1 (P0.13)  |

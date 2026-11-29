@@ -131,7 +131,7 @@ int io_set_output(enum io_output output, bool on)
 		return -EINVAL;
 	}
 
-	err = gpio_pin_set_dt(&outputs[output].gpio, !on);
+	err = gpio_pin_set_dt(&outputs[output].gpio, on);
 	if (err) {
 		LOG_ERR("%s: set failed (%d)", outputs[output].name, err);
 		return err;
